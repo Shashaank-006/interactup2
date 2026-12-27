@@ -225,7 +225,17 @@ function analyzeTranscript(transcript, durationSec, topic) {
   };
 }
 
+const ROOM_MODES = [
+  { id: 'extempore', label: '30s Extempore', seconds: 30, cue: 'Speak naturally with a clear opening, one point, and a strong close.' },
+  { id: 'debate', label: '1v1 Debate', seconds: 60, cue: 'State your stance, rebut the strongest counter-argument, and conclude.' },
+  { id: 'mock-press', label: 'Mock Press', seconds: 45, cue: 'Answer as a founder/leader facing tough journalist questions calmly.' },
+  { id: 'turncoat', label: 'Turncoat', seconds: 60, cue: 'Argue FOR the motion first 30s, then switch AGAINST at the midpoint.' },
+  { id: 'story', label: 'Storytelling', seconds: 60, cue: 'Set the scene, share the turning point, and end with the lesson.' },
+];
+
 export default function SpeakerBoothExperience({ onExit }) {
+  const [roomModeId, setRoomModeId] = useState('extempore');
+  const activeMode = ROOM_MODES.find((m) => m.id === roomModeId) || ROOM_MODES[0];
   const [topicIdx, setTopicIdx] = useState(0);
   const [secondsLeft, setSecondsLeft] = useState(30);
   const [isRecording, setIsRecording] = useState(false);
@@ -299,7 +309,7 @@ export default function SpeakerBoothExperience({ onExit }) {
     setResult(null);
     setTranscript('');
     finalTranscriptRef.current = '';
-    setSecondsLeft(30);
+    setSecondsLeft(activeMode.seconds);
     setStatusNote('Requesting microphone permission…');
 
     try {
@@ -358,7 +368,7 @@ export default function SpeakerBoothExperience({ onExit }) {
       );
 
       timerRef.current = setInterval(() => {
-        const left = Math.max(0, 30 - Math.floor((Date.now() - startTimeRef.current) / 1000));
+        const left = Math.max(0, activeMode.seconds - Math.floor((Date.now() - startTimeRef.current) / 1000));
         setSecondsLeft(left);
         if (left <= 0) {
           stopSession(true);
@@ -390,10 +400,30 @@ export default function SpeakerBoothExperience({ onExit }) {
       </button>
 
       <aside className="interior-hud-panel">
-        <div className="drawer-zone">Fluency Studio · Real Audio Diagnostics</div>
-        <h2 className="drawer-title" style={{ color: '#f6f0e5', fontSize: 28 }}>
-          30-Second Speaker Booth
+        <div className="drawer-zone">Fluency Studio · {activeMode.label}</div>
+        <h2 className="drawer-title" style={{ color: '#f6f0e5', fontSize: 26 }}>
+          Speaking & Debate Chamber
         </h2>
+
+        <div className="chip-row" aria-label="Fluency Studio room modes">
+          {ROOM_MODES.map((m) => (
+            <button
+              key={m.id}
+              type="button"
+              disabled={isRecording}
+              className="booth-mini-btn"
+              style={roomModeId === m.id ? { background: '#dca044', color: '#1f2820', borderColor: '#dca044' } : undefined}
+              onClick={() => {
+                setRoomModeId(m.id);
+                setSecondsLeft(m.seconds);
+                setResult(null);
+              }}
+            >
+              {m.label}
+            </button>
+          ))}
+        </div>
+        <p style={{ fontSize: 11, color: 'rgba(246,240,229,0.68)', lineHeight: 1.4 }}>{activeMode.cue}</p>
 
         <div className="booth-topic-box">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
@@ -419,9 +449,14 @@ export default function SpeakerBoothExperience({ onExit }) {
           <div className="booth-timer">{String(secondsLeft).padStart(2, '0')}s</div>
           <div style={{ display: 'flex', gap: 8 }}>
             {!isRecording ? (
-              <button type="button" className="btn-primary" style={{ background: '#dca044', color: '#1f2820' }} onClick={startSession}>
-                <Mic size={14} /> {result ? 'Retry 30s' : 'Start 30s'}
-              </button>
+            <button
+              type="button"
+              className="btn-primary"
+              style={{ background: '#dca044', color: '#1f2820' }}
+              onClick={startSession}
+            >
+              <Mic size={14} /> {result ? `Retry ${activeMode.seconds}s` : `Start ${activeMode.seconds}s`}
+            </button>
             ) : (
               <button type="button" className="btn-primary" style={{ background: '#b34a3a', color: '#fff' }} onClick={() => stopSession(false)}>
                 <Square size={13} /> Stop

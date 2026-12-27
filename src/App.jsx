@@ -1,5 +1,5 @@
 import React, { Component, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Sun, Sunset, Moon, Tag, Map, Compass, EyeOff, Eye, Sparkles, UserCheck } from 'lucide-react';
+import { Sun, Sunset, Moon, Tag, Map, Compass, EyeOff, Eye, Sparkles, UserCheck, User } from 'lucide-react';
 import SpatialWorld from './components/spatial/SpatialWorld';
 import CampusMinimap from './components/ui/CampusMinimap';
 import CampusDirectory from './components/ui/CampusDirectory';
@@ -18,6 +18,11 @@ import GrowthPassportModal from './components/features/GrowthPassportModal';
 import StartupLaunchpadModal from './components/features/StartupLaunchpadModal';
 import PartnershipModal from './components/features/PartnershipModal';
 import LibraryModal from './components/features/LibraryModal';
+import MemberPortalModal from './components/features/MemberPortalModal';
+import AdminCmsModal from './components/features/AdminCmsModal';
+import SkillExchangeModal from './components/features/SkillExchangeModal';
+import ChapterHubModal from './components/features/ChapterHubModal';
+import ImpactTrackerModal from './components/features/ImpactTrackerModal';
 import { CAMPUS_LOCATIONS, JOURNEY_STOPS, LOCATION_BY_ID } from './data/campusData';
 
 class WebGLErrorBoundary extends Component {
@@ -71,6 +76,7 @@ export default function App() {
   const [reducedMotion, setReducedMotion] = useState(false);
   const [userOrbited, setUserOrbited] = useState(false);
   const [activeFeature, setActiveFeature] = useState(null);
+  const [currentUser, setCurrentUser] = useState(null);
 
   const scrollLockRef = useRef(false);
 
@@ -211,6 +217,16 @@ export default function App() {
 
       {/* Top-right world controls */}
       <nav className="top-controls" aria-label="World controls">
+        <button
+          type="button"
+          className={`icon-control ${currentUser ? 'active' : ''}`}
+          onClick={() => setActiveFeature('member-portal')}
+          title="Member Portal, Auth & Appreciation Leaderboard"
+        >
+          <User size={14} />
+          <span className="control-text">{currentUser ? currentUser.handle : 'Portal'}</span>
+        </button>
+
         <button
           type="button"
           className="icon-control"
@@ -422,6 +438,31 @@ export default function App() {
       />
       <LibraryModal
         isOpen={activeFeature === 'library'}
+        onClose={() => setActiveFeature(null)}
+      />
+      <MemberPortalModal
+        isOpen={activeFeature === 'member-portal'}
+        onClose={() => setActiveFeature(null)}
+        currentUser={currentUser}
+        onUserChange={setCurrentUser}
+        onOpenAdmin={() => setActiveFeature('admin-cms')}
+      />
+      <AdminCmsModal
+        isOpen={activeFeature === 'admin-cms'}
+        onClose={() => setActiveFeature(null)}
+      />
+      <SkillExchangeModal
+        isOpen={activeFeature === 'skill-exchange'}
+        onClose={() => setActiveFeature(null)}
+        currentUser={currentUser}
+      />
+      <ChapterHubModal
+        isOpen={activeFeature === 'chapters'}
+        onClose={() => setActiveFeature(null)}
+        onOpenPartnerships={() => setActiveFeature('partnerships')}
+      />
+      <ImpactTrackerModal
+        isOpen={activeFeature === 'impact'}
         onClose={() => setActiveFeature(null)}
       />
     </div>
