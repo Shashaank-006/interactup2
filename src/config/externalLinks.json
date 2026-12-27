@@ -1,12 +1,19 @@
 {
-  "note": "Paste official verified InteractUp production URLs here. Never invent URLs.",
+  "source": "Extracted directly from public https://interactup.in/ and https://interactup.in/app.js",
   "website": "https://interactup.in/",
-  "whatsappCommunity": "",
-  "connectCircleForm": "",
-  "fluencyCoachingForm": "",
-  "linkedinBrandingForm": "",
-  "mindNutrientsForm": "",
-  "blueprintSyndicateForm": "",
-  "theatreGroupForm": "",
-  "professionalsNetworkForm": ""
+  "logo": "https://interactup.in/assets/images/logo.png",
+  "whatsappCommunity": "https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0",
+  "whatsappShare": "https://chat.whatsapp.com/DP8whg5bU2RAB50nalQCEU?mode=ac_t",
+  "whatsappContact": "https://wa.me/918383848516",
+  "whatsappStartupGroup": "https://wa.me/918383848516?text=Hi!%20I'm%20interested%20in%20joining%20the%20InteractUp%20Start-Up%20Group.",
+  "linkedin": "https://www.linkedin.com/company/interactup/",
+  "instagram": "https://www.instagram.com/interactup/",
+  "connectCircleForm": "https://forms.gle/EJ5njy2RpcLyCZdo7",
+  "fluencyCoachingForm": "https://forms.gle/SZy3e6jAoV2F4b1NA",
+  "linkedinBrandingForm": "https://lnkd.in/dD9iUi76",
+  "mindNutrientsForm": "https://forms.gle/HPDf9FKAobU9k91t7",
+  "blueprintSyndicateForm": "https://forms.gle/HYiU5XBBmQqhFTzx6",
+  "theatreGroupForm": "https://forms.gle/PW6s6u4vn4RMKpxs8",
+  "professionalsCityForm": "https://forms.gle/VrsZXdP883nYTSEh6",
+  "professionalsCorporateForm": "https://forms.gle/LbWEk6DzjZNLBHP2A"
 }

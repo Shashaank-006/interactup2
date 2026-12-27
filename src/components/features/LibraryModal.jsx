@@ -69,8 +69,11 @@ export default function LibraryModal({ isOpen, onClose }) {
           </div>
         ) : (
           <div className="drawer-notice" style={{ marginBottom: 0 }}>
-            <strong>Resource CMS Feed Pending:</strong> {state.message} Curated documents, videos, and case studies will
-            populate automatically once `VITE_API_BASE_URL` is connected.
+            <strong>{state.connected ? 'No Resources Published Yet' : 'Resource CMS Feed Pending'}:</strong>{' '}
+            {state.connected
+              ? 'Backend is connected, and 0 learning resources are stored yet. Publish via Portal → Admin CMS → Resource.'
+              : state.message}{' '}
+            Curated documents, videos, and case studies appear here as soon as published.
           </div>
         )}
 

@@ -17,8 +17,10 @@ import {
   GraduationCap,
   Hammer,
   UserCheck,
+  ExternalLink,
 } from 'lucide-react';
 import { LOCATION_BY_ID } from '../../data/campusData';
+import { OFFICIAL_FORMS_BY_LOCATION } from '../../data/publicArchive';
 
 /**
  * Contextual architectural inspection panel shown when a user clicks a building
@@ -64,6 +66,7 @@ export default function LocationDrawer({
   }[location.id];
 
   const FeatureIcon = primaryFeature?.icon;
+  const officialLink = OFFICIAL_FORMS_BY_LOCATION[location.id];
 
   return (
     <aside className="location-drawer" aria-label={location.name}>
@@ -87,9 +90,16 @@ export default function LocationDrawer({
         ))}
       </ul>
 
-      <div className="drawer-notice">
-        <strong>Integration status:</strong> {location.integrationStatus}
-      </div>
+      {officialLink ? (
+        <div className="drawer-notice" style={{ borderLeftColor: '#2c4c38', background: 'rgba(44,76,56,0.08)' }}>
+          <strong>Official Link Verified:</strong> Connected directly to the live form/community on{' '}
+          <code style={{ fontSize: 10.5 }}>interactup.in</code>.
+        </div>
+      ) : (
+        <div className="drawer-notice">
+          <strong>Integration status:</strong> {location.integrationStatus}
+        </div>
+      )}
 
       <div className="drawer-actions">
         {primaryFeature && FeatureIcon && (
@@ -101,6 +111,17 @@ export default function LocationDrawer({
           >
             <FeatureIcon size={14} /> {primaryFeature.label}
           </button>
+        )}
+        {officialLink && (
+          <a
+            href={officialLink.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary"
+            style={{ textDecoration: 'none' }}
+          >
+            <ExternalLink size={13} /> {officialLink.label}
+          </a>
         )}
         {isGateway && (
           <button type="button" className="btn-primary" onClick={onEnterCourtyard}>

@@ -57,7 +57,11 @@ export default function MentorshipModal({ isOpen, onClose }) {
           </div>
         ) : (
           <div className="drawer-notice" style={{ marginBottom: 0 }}>
-            <strong>Mentor Directory Pending Backend:</strong> {state.message} Zero fictional profiles are presented as real mentors.
+            <strong>{state.connected ? 'No Opted-In Mentors Published Yet' : 'Mentor Directory Pending Backend'}:</strong>{' '}
+            {state.connected
+              ? 'Backend is connected, and 0 verified mentors are stored yet. Publish via Portal → Admin CMS → Mentor.'
+              : state.message}{' '}
+            Zero fictional profiles are presented as real mentors.
           </div>
         )}
       </div>
