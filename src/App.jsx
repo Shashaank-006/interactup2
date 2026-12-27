@@ -1,15 +1,23 @@
 import React, { Component, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Sun, Sunset, Moon, Tag, Map, Compass, EyeOff, Eye, Sparkles } from 'lucide-react';
+import { Sun, Sunset, Moon, Tag, Map, Compass, EyeOff, Eye, Sparkles, UserCheck } from 'lucide-react';
 import SpatialWorld from './components/spatial/SpatialWorld';
 import CampusMinimap from './components/ui/CampusMinimap';
 import CampusDirectory from './components/ui/CampusDirectory';
 import LocationDrawer from './components/ui/LocationDrawer';
 import SpeakerBoothExperience from './components/features/SpeakerBoothExperience';
 import StreakArenaExperience from './components/features/StreakArenaExperience';
+import ProjectBuilderExperience from './components/features/ProjectBuilderExperience';
 import CertificateVerificationModal from './components/features/CertificateVerificationModal';
 import FindYourCircleModal from './components/features/FindYourCircleModal';
 import LinkedInBuilderModal from './components/features/LinkedInBuilderModal';
 import ArchiveGalleryModal from './components/features/ArchiveGalleryModal';
+import OpportunitySquareModal from './components/features/OpportunitySquareModal';
+import EventsCalendarModal from './components/features/EventsCalendarModal';
+import MentorshipModal from './components/features/MentorshipModal';
+import GrowthPassportModal from './components/features/GrowthPassportModal';
+import StartupLaunchpadModal from './components/features/StartupLaunchpadModal';
+import PartnershipModal from './components/features/PartnershipModal';
+import LibraryModal from './components/features/LibraryModal';
 import { CAMPUS_LOCATIONS, JOURNEY_STOPS, LOCATION_BY_ID } from './data/campusData';
 
 class WebGLErrorBoundary extends Component {
@@ -197,12 +205,22 @@ export default function App() {
         <span className="brand-mark">I</span>
         <span className="brand-text">
           <span className="brand-name">InteractUp</span>
-          <span className="brand-sub">Living Campus · Wave 2</span>
+          <span className="brand-sub">Living Campus · Wave 3</span>
         </span>
       </button>
 
       {/* Top-right world controls */}
       <nav className="top-controls" aria-label="World controls">
+        <button
+          type="button"
+          className="icon-control"
+          onClick={() => setActiveFeature('passport')}
+          title="Open Personal Growth Passport"
+        >
+          <UserCheck size={14} />
+          <span className="control-text">Passport</span>
+        </button>
+
         <button
           type="button"
           className="icon-control"
@@ -346,7 +364,7 @@ export default function App() {
         selectedLocation={selectedLocation}
       />
 
-      {/* Wave 2: Enterable 3D Studios & Preserved Core Features */}
+      {/* Wave 2 & 3: Enterable 3D Studios & Platform Expansion Hubs */}
       {activeFeature === 'speaker-booth' && (
         <SpeakerBoothExperience onExit={() => setActiveFeature(null)} />
       )}
@@ -355,6 +373,9 @@ export default function App() {
           onExit={() => setActiveFeature(null)}
           onOpenVerify={() => setActiveFeature('verify-cert')}
         />
+      )}
+      {activeFeature === 'project-builder' && (
+        <ProjectBuilderExperience onExit={() => setActiveFeature(null)} />
       )}
       <CertificateVerificationModal
         isOpen={activeFeature === 'verify-cert'}
@@ -371,6 +392,36 @@ export default function App() {
       />
       <ArchiveGalleryModal
         isOpen={activeFeature === 'archive-gallery'}
+        onClose={() => setActiveFeature(null)}
+      />
+      <OpportunitySquareModal
+        isOpen={activeFeature === 'opportunities' || activeFeature === 'opportunities-live'}
+        initialCategory={activeFeature === 'opportunities-live' ? 'Live Projects' : 'All'}
+        onClose={() => setActiveFeature(null)}
+      />
+      <EventsCalendarModal
+        isOpen={activeFeature === 'events'}
+        onClose={() => setActiveFeature(null)}
+      />
+      <MentorshipModal
+        isOpen={activeFeature === 'mentorship'}
+        onClose={() => setActiveFeature(null)}
+      />
+      <GrowthPassportModal
+        isOpen={activeFeature === 'passport'}
+        onClose={() => setActiveFeature(null)}
+        onVisitLocation={handleSelectLocation}
+      />
+      <StartupLaunchpadModal
+        isOpen={activeFeature === 'launchpad'}
+        onClose={() => setActiveFeature(null)}
+      />
+      <PartnershipModal
+        isOpen={activeFeature === 'partnerships'}
+        onClose={() => setActiveFeature(null)}
+      />
+      <LibraryModal
+        isOpen={activeFeature === 'library'}
         onClose={() => setActiveFeature(null)}
       />
     </div>

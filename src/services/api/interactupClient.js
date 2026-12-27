@@ -14,6 +14,7 @@ async function fetchJson(path, options = {}) {
   if (!API_BASE) {
     return {
       connected: false,
+      ok: false,
       data: null,
       message: 'Live InteractUp backend endpoint (VITE_API_BASE_URL) is not configured in this environment.',
     };
@@ -66,6 +67,44 @@ export async function fetchOpportunities() {
 
 export async function fetchEvents() {
   return fetchJson('/events');
+}
+
+export async function fetchMentors() {
+  return fetchJson('/mentors');
+}
+
+export async function fetchResources() {
+  return fetchJson('/resources');
+}
+
+export async function fetchAnnouncements() {
+  return fetchJson('/announcements');
+}
+
+export async function fetchCommitteeRoster() {
+  return fetchJson('/governance/committee');
+}
+
+export async function fetchLiveProjects() {
+  return fetchJson('/projects/live');
+}
+
+export async function fetchImpactCampaigns() {
+  return fetchJson('/impact/campaigns');
+}
+
+export async function submitPartnershipInquiry(payload) {
+  return fetchJson('/partnerships/inquiries', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function submitIdeaPitch(payload) {
+  return fetchJson('/startups/ideas', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
 }
 
 export async function submitApplication(kind, payload) {

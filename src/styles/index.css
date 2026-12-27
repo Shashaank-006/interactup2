@@ -1215,6 +1215,13 @@ textarea {
     right: 12px;
     bottom: 12px;
     width: auto;
-    max-height: 58vh;
+    max-height: 42vh;
+    padding: 16px;
+    gap: 10px;
+  }
+
+  .location-drawer {
+    max-height: 44vh;
+    padding: 18px;
   }
 }
