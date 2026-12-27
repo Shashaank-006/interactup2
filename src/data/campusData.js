@@ -86,8 +86,8 @@ export const JOURNEY_STOPS = [
   {
     id: 'leaders',
     label: 'Leaders',
-    position: [0, 6.8, -32.5],
-    target: [0, 2.0, -49],
+    position: [0, 9.2, -37],
+    target: [0, 3.6, -54],
     timeOfDay: 'morning',
     focusIds: ['governance-hall'],
   },

@@ -190,7 +190,6 @@ export default function App() {
           hoveredLocation={hoveredLocation}
           onSelectLocation={handleSelectLocation}
           onHoverLocation={setHoveredLocation}
-          onOpenFeature={(featureId) => setActiveFeature(featureId)}
           showLabels={showLabels}
           focusedIds={focusedIds}
           timeOfDay={timeOfDay}
