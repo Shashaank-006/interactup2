@@ -16,6 +16,7 @@ function CampusSceneContent({
   onSelectLocation,
   onHoverLocation,
   showLabels,
+  focusedIds,
   timeOfDay,
   isHeroOverview,
   reducedMotion,
@@ -52,7 +53,8 @@ function CampusSceneContent({
             isHovered={hoveredLocation?.id === loc.id}
             onSelect={onSelectLocation}
             onHover={onHoverLocation}
-            showLabels={showLabels}
+            showLabel={showLabels}
+            isFocusedStop={Boolean(focusedIds?.includes(loc.id))}
             timeOfDay={timeOfDay}
           />
         ))}

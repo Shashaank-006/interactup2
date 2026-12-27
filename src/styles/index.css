@@ -840,27 +840,105 @@ textarea {
   align-items: center;
   pointer-events: auto;
   cursor: pointer;
-  transform: translate3d(-50%, -100%, 0);
+  transform: translate3d(0, -35%, 0);
   transition: transform 0.22s ease, opacity 0.22s ease;
 }
 
 .spatial-pin:hover {
-  transform: translate3d(-50%, -112%, 0);
+  transform: translate3d(0, -45%, 0);
+}
+
+.stop-quick-dock {
+  position: fixed;
+  bottom: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 21;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: calc(100vw - 32px);
+}
+
+.stop-quick-btn {
+  border: 1.5px solid rgba(220, 160, 68, 0.72);
+  background: rgba(246, 240, 229, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--forest-deep);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(24, 34, 26, 0.18);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.stop-quick-btn:hover {
+  background: var(--forest);
+  color: var(--ivory);
+  transform: translateY(-1px);
+}
+
+.stop-quick-sub {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--terracotta);
+}
+
+.stop-quick-btn:hover .stop-quick-sub {
+  color: #f4cb80;
 }
 
 .spatial-pin-pill {
-  background: rgba(246, 240, 229, 0.88);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  border: 1px solid rgba(39, 68, 50, 0.22);
+  background: rgba(246, 240, 229, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(39, 68, 50, 0.28);
   color: var(--forest-deep);
-  font-size: 9.5px;
+  font-size: 10.5px;
   font-weight: 700;
-  letter-spacing: 0.05em;
-  padding: 2.5px 8px;
-  border-radius: 999px;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border-radius: 10px;
   white-space: nowrap;
-  box-shadow: 0 3px 10px rgba(24, 34, 26, 0.14);
+  box-shadow: 0 5px 16px rgba(24, 34, 26, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.18;
+  transition: all 0.2s ease;
+}
+
+.spatial-pin:hover .spatial-pin-pill {
+  background: var(--forest);
+  color: var(--ivory);
+  border-color: var(--gold);
+}
+
+.spatial-pin-sub {
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin-top: 1px;
+}
+
+.spatial-pin:hover .spatial-pin-sub,
+.spatial-pin-pill.active .spatial-pin-sub {
+  color: #f4cb80;
+}
+
+.spatial-pin-pill.highlighted {
+  border-color: var(--gold);
+  box-shadow: 0 6px 20px rgba(26, 36, 28, 0.26);
 }
 
 .spatial-pin-pill.active {

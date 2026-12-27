@@ -23,7 +23,7 @@ import AdminCmsModal from './components/features/AdminCmsModal';
 import SkillExchangeModal from './components/features/SkillExchangeModal';
 import ChapterHubModal from './components/features/ChapterHubModal';
 import ImpactTrackerModal from './components/features/ImpactTrackerModal';
-import { CAMPUS_LOCATIONS, JOURNEY_STOPS, LOCATION_BY_ID } from './data/campusData';
+import { CAMPUS_LOCATIONS, JOURNEY_STOPS, LOCATION_BY_ID, ACTION_HINTS } from './data/campusData';
 
 class WebGLErrorBoundary extends Component {
   constructor(props) {
@@ -164,6 +164,11 @@ export default function App() {
     setTimeOfDay((prev) => (prev === 'morning' ? 'golden' : prev === 'golden' ? 'evening' : 'morning'));
   };
 
+  const activeStopObj = useMemo(
+    () => JOURNEY_STOPS.find((s) => s.id === activeStopId) || null,
+    [activeStopId]
+  );
+  const focusedIds = activeStopObj?.focusIds || [];
   const isHeroOverview = activeStopId === 'aerial' && !selectedLocation && !userOrbited;
 
   const timeIcon = useMemo(() => {
@@ -183,6 +188,7 @@ export default function App() {
           onSelectLocation={handleSelectLocation}
           onHoverLocation={setHoveredLocation}
           showLabels={showLabels}
+          focusedIds={focusedIds}
           timeOfDay={timeOfDay}
           isHeroOverview={isHeroOverview}
           reducedMotion={reducedMotion}
@@ -348,6 +354,27 @@ export default function App() {
         hoveredLocation={hoveredLocation}
         onSelectLocation={handleSelectLocation}
       />
+
+      {/* Guaranteed 1-click destination buttons for the active stop so users never lose where to click */}
+      {!selectedLocation && focusedIds.length > 0 && (
+        <div className="stop-quick-dock" role="navigation" aria-label="Buildings at this stop">
+          {focusedIds.map((id) => {
+            const loc = LOCATION_BY_ID[id];
+            if (!loc) return null;
+            return (
+              <button
+                key={id}
+                type="button"
+                className="stop-quick-btn"
+                onClick={() => handleSelectLocation(loc)}
+              >
+                <span>{loc.shortLabel}</span>
+                {ACTION_HINTS[id] && <span className="stop-quick-sub">· {ACTION_HINTS[id]} →</span>}
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       {/* Cinematic journey stop rail (bottom-center) */}
       <nav className="journey-rail" aria-label="Cinematic camera stops">

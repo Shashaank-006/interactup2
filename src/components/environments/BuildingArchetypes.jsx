@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Html, Text } from '@react-three/drei';
-import { CAMPUS_PALETTE } from '../../data/campusData';
+import { CAMPUS_PALETTE, ACTION_HINTS } from '../../data/campusData';
 
 /**
  * Reusable architectural building system.
@@ -819,7 +819,8 @@ export default function InteractiveBuilding({
   isHovered,
   onSelect,
   onHover,
-  showLabels,
+  showLabel,
+  isFocusedStop,
   timeOfDay,
 }) {
   const groupRef = useRef();
@@ -836,12 +837,12 @@ export default function InteractiveBuilding({
 
   const pinHeight =
     location.archetype === 'civic-hall' || location.archetype === 'domed-pavilion' || location.archetype === 'college-quad'
-      ? 10.6
-      : location.archetype === 'auditorium' || location.archetype === 'gateway'
       ? 7.8
+      : location.archetype === 'auditorium' || location.archetype === 'gateway'
+      ? 6.4
       : location.archetype === 'courtyard' || location.archetype === 'garden-circle'
-      ? 5.6
-      : 6.4;
+      ? 4.6
+      : 5.2;
 
   return (
     <group
@@ -888,8 +889,8 @@ export default function InteractiveBuilding({
         )}
       </group>
 
-      {showLabels && (
-        <Html position={[0, pinHeight, 0]} zIndexRange={[8, 0]} center={false}>
+      {(showLabel || isFocusedStop || isSelected || isHovered) && (
+        <Html position={[0, pinHeight, 0]} zIndexRange={[8, 0]} center>
           <div
             className="spatial-pin"
             onClick={(e) => {
@@ -897,8 +898,11 @@ export default function InteractiveBuilding({
               onSelect(location);
             }}
           >
-            <span className={`spatial-pin-pill ${isSelected ? 'active' : ''}`}>
-              {location.shortLabel}
+            <span className={`spatial-pin-pill ${isSelected ? 'active' : isFocusedStop ? 'highlighted' : ''}`}>
+              <span>{location.shortLabel}</span>
+              {(isFocusedStop || isSelected || isHovered) && ACTION_HINTS[location.id] && (
+                <span className="spatial-pin-sub">{ACTION_HINTS[location.id]} →</span>
+              )}
             </span>
             <span className="spatial-pin-stem" />
             <span className="spatial-pin-dot" />
