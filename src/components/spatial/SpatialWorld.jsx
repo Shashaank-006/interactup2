@@ -6,6 +6,7 @@ import { createCampusTextures } from '../../utils/proceduralTextures';
 import CampusLandscape from '../environments/CampusLandscape';
 import InteractiveBuilding from '../environments/BuildingArchetypes';
 import CampusCharacters from '../characters/CampusCharacters';
+import SpatialMediaWalls from '../environments/SpatialMediaWalls';
 import EnvironmentLighting from './EnvironmentLighting';
 import CameraRig from './CameraRig';
 
@@ -15,6 +16,7 @@ function CampusSceneContent({
   hoveredLocation,
   onSelectLocation,
   onHoverLocation,
+  onOpenFeature,
   showLabels,
   focusedIds,
   timeOfDay,
@@ -61,6 +63,12 @@ function CampusSceneContent({
       </group>
 
       <CampusCharacters onSelectLocation={onSelectLocation} reducedMotion={reducedMotion} />
+
+      <SpatialMediaWalls
+        onOpenFeature={onOpenFeature}
+        onSelectLocation={onSelectLocation}
+        showMediaWalls={!isHeroOverview}
+      />
 
       <CameraRig
         activeView={activeView}

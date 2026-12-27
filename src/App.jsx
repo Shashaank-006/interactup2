@@ -23,6 +23,9 @@ import AdminCmsModal from './components/features/AdminCmsModal';
 import SkillExchangeModal from './components/features/SkillExchangeModal';
 import ChapterHubModal from './components/features/ChapterHubModal';
 import ImpactTrackerModal from './components/features/ImpactTrackerModal';
+import CommitteeModal from './components/features/CommitteeModal';
+import AnnouncementsModal from './components/features/AnnouncementsModal';
+import ImmersionModal from './components/features/ImmersionModal';
 import { CAMPUS_LOCATIONS, JOURNEY_STOPS, LOCATION_BY_ID, ACTION_HINTS } from './data/campusData';
 
 class WebGLErrorBoundary extends Component {
@@ -187,6 +190,7 @@ export default function App() {
           hoveredLocation={hoveredLocation}
           onSelectLocation={handleSelectLocation}
           onHoverLocation={setHoveredLocation}
+          onOpenFeature={(featureId) => setActiveFeature(featureId)}
           showLabels={showLabels}
           focusedIds={focusedIds}
           timeOfDay={timeOfDay}
@@ -404,6 +408,7 @@ export default function App() {
         isOpen={directoryOpen}
         onClose={() => setDirectoryOpen(false)}
         onSelectLocation={handleSelectLocation}
+        onOpenFeature={(featureId) => setActiveFeature(featureId)}
         selectedLocation={selectedLocation}
       />
 
@@ -491,6 +496,19 @@ export default function App() {
       <ImpactTrackerModal
         isOpen={activeFeature === 'impact'}
         onClose={() => setActiveFeature(null)}
+      />
+      <CommitteeModal
+        isOpen={activeFeature === 'committee'}
+        onClose={() => setActiveFeature(null)}
+      />
+      <AnnouncementsModal
+        isOpen={activeFeature === 'announcements'}
+        onClose={() => setActiveFeature(null)}
+      />
+      <ImmersionModal
+        isOpen={activeFeature === 'immersion'}
+        onClose={() => setActiveFeature(null)}
+        onOpenPartnerships={() => setActiveFeature('partnerships')}
       />
     </div>
   );

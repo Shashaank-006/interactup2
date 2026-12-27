@@ -84,6 +84,14 @@ export const JOURNEY_STOPS = [
     focusIds: ['international-pavilion', 'campus-partnerships'],
   },
   {
+    id: 'leaders',
+    label: 'Leaders',
+    position: [0, 6.8, -32.5],
+    target: [0, 2.0, -49],
+    timeOfDay: 'morning',
+    focusIds: ['governance-hall'],
+  },
+  {
     id: 'arena',
     label: 'Arena',
     position: [68, 20, 42],

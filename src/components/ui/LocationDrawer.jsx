@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { LOCATION_BY_ID } from '../../data/campusData';
 import { OFFICIAL_FORMS_BY_LOCATION } from '../../data/publicArchive';
+import { INITIATIVE_MEDIA } from '../../data/interactupSiteData';
 
 /**
  * Contextual architectural inspection panel shown when a user clicks a building
@@ -43,9 +44,9 @@ export default function LocationDrawer({
     'fluency-studio': { id: 'speaker-booth', label: 'Enter 30s Speaker Booth', icon: Mic },
     'streak-arena': { id: 'streak-arena', label: 'Enter Streak Arena 3D', icon: Layers },
     'collaboration-workshop': { id: 'project-builder', label: 'Open 3D Assembly Workshop', icon: Hammer },
-    'governance-hall': { id: 'verify-cert', label: 'Verify Certificate ID', icon: ShieldCheck },
+    'governance-hall': { id: 'committee', label: 'Core Committee (14 Leaders)', icon: Users },
     'personal-branding': { id: 'linkedin-builder', label: 'Open LinkedIn Builder', icon: Share2 },
-    'exhibition-gallery': { id: 'archive-gallery', label: 'Open Experience Archive', icon: Film },
+    'exhibition-gallery': { id: 'archive-gallery', label: 'Experience Archive (19)', icon: Film },
     'opportunity-square': { id: 'opportunities', label: 'Open Opportunity Square', icon: Briefcase },
     'live-projects': { id: 'opportunities-live', label: 'View Live Project Tracks', icon: Briefcase },
     inspiretalk: { id: 'events', label: 'Open Events Calendar', icon: Calendar },
@@ -56,17 +57,18 @@ export default function LocationDrawer({
     'mind-nutrients': { id: 'skill-exchange', label: 'Open Skill Exchange', icon: Users },
     'startup-district': { id: 'launchpad', label: 'Open Startup Launchpad', icon: Rocket },
     'blueprint-syndicate': { id: 'launchpad', label: 'Open Idea Validation', icon: Rocket },
-    'campus-partnerships': { id: 'chapters', label: 'Chapters & Partnerships', icon: GraduationCap },
-    'international-pavilion': { id: 'events', label: 'International Meetings', icon: Calendar },
+    'campus-partnerships': { id: 'immersion', label: 'Immersion Program (Delhi)', icon: GraduationCap },
+    'international-pavilion': { id: 'announcements', label: 'Announcements & Updates', icon: Calendar },
     'social-centre': { id: 'impact', label: 'Open Impact Tracker', icon: UserCheck },
     'impact-landscape': { id: 'impact', label: 'Open Impact Tracker', icon: UserCheck },
-    courtyard: { id: 'find-circle', label: 'Find Your Circle (3Q)', icon: Sparkles },
+    courtyard: { id: 'announcements', label: 'Announcements & News', icon: Sparkles },
     'student-community': { id: 'find-circle', label: 'Find Your Circle (3Q)', icon: Sparkles },
     'connect-circle': { id: 'find-circle', label: 'Match With Your Circle', icon: Sparkles },
   }[location.id];
 
   const FeatureIcon = primaryFeature?.icon;
   const officialLink = OFFICIAL_FORMS_BY_LOCATION[location.id];
+  const media = INITIATIVE_MEDIA[location.id];
 
   return (
     <aside className="location-drawer" aria-label={location.name}>
@@ -81,6 +83,17 @@ export default function LocationDrawer({
           <X size={15} />
         </button>
       </div>
+
+      {media?.image && (
+        <div style={{ marginBottom: 12, borderRadius: 12, overflow: 'hidden', border: '1px solid rgba(39,68,50,0.14)', background: '#263329' }}>
+          <img
+            src={media.image}
+            alt={location.name}
+            loading="lazy"
+            style={{ width: '100%', height: 148, objectFit: 'cover', display: 'block' }}
+          />
+        </div>
+      )}
 
       <p className="drawer-desc">{location.summary}</p>
 
@@ -126,6 +139,16 @@ export default function LocationDrawer({
         {isGateway && (
           <button type="button" className="btn-primary" onClick={onEnterCourtyard}>
             Walk into Courtyard <ArrowRight size={14} />
+          </button>
+        )}
+        {location.id === 'governance-hall' && (
+          <button type="button" className="btn-secondary" onClick={() => onOpenFeature('verify-cert')}>
+            <ShieldCheck size={14} /> Verify Certificate ID
+          </button>
+        )}
+        {location.id === 'campus-partnerships' && (
+          <button type="button" className="btn-secondary" onClick={() => onOpenFeature('chapters')}>
+            Chapters & Inquiry
           </button>
         )}
         {!isCourtyard && !isGateway && (
