@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, Send } from 'lucide-react';
 import { PARTNERSHIP_PILLARS } from '../../data/wave3Data';
+import externalLinks from '../../config/externalLinks.json';
 import { submitPartnershipInquiry } from '../../services/api/interactupClient';
 
 export default function PartnershipModal({ isOpen, onClose }) {
@@ -67,8 +68,22 @@ export default function PartnershipModal({ isOpen, onClose }) {
 
         {status && (
           <div className="drawer-notice" style={{ marginBottom: 0 }}>
-            <strong>{status.ok ? 'Inquiry Sent' : 'Submission Endpoint Pending'}:</strong>{' '}
-            {status.message || 'Thank you — our institutional partnerships team will review this.'}
+            <strong>{status.ok ? 'Inquiry Sent' : 'Direct Contact Available'}:</strong>{' '}
+            {status.ok ? (
+              status.message || 'Thank you — our institutional partnerships team will review this.'
+            ) : (
+              <>
+                Online form submission is temporarily unavailable. Reach out directly via{' '}
+                <a href={externalLinks.whatsappContact} target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', fontWeight: 600 }}>
+                  Official WhatsApp
+                </a>{' '}
+                or{' '}
+                <a href={externalLinks.website} target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', fontWeight: 600 }}>
+                  interactup.in
+                </a>
+                .
+              </>
+            )}
           </div>
         )}
       </div>

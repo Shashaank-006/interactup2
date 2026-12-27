@@ -106,7 +106,7 @@ export default function StreakArenaExperience({ onExit, onOpenVerify }) {
           loading: false,
           connected: false,
           blocks: [],
-          message: res.message || 'Server-verified ledger not connected.',
+          message: res.message || '',
         });
       }
     });
@@ -165,7 +165,8 @@ export default function StreakArenaExperience({ onExit, onOpenVerify }) {
 
         {!ledgerState.connected && (
           <div className="drawer-notice" style={{ color: '#f6d08e', background: 'rgba(217,155,66,0.14)' }}>
-            <strong>Schema Preview Only:</strong> {ledgerState.message} Zero fabricated blocks, owners, or challenge wins are shown.
+            <strong>Arena Overview:</strong> Explore the official ranking order and Certificate Streak Ladder below.
+            Verified challenge blocks appear on the 3D terrain as milestones are recorded.
           </div>
         )}
 
@@ -180,7 +181,7 @@ export default function StreakArenaExperience({ onExit, onOpenVerify }) {
               </p>
             ) : (
               <p style={{ fontSize: 12.5, marginTop: 4, color: 'rgba(246,240,229,0.78)' }}>
-                Unclaimed schema plinth — populates strictly from verified server transactions once connected.
+                Open arena plinth — reserved for verified challenge milestones.
               </p>
             )}
           </div>

@@ -34,7 +34,7 @@ async function fetchJson(path, options = {}) {
       connected: false,
       ok: false,
       data: null,
-      message: 'Live InteractUp backend endpoint (VITE_API_BASE_URL) is not configured in this environment.',
+      message: 'This live service is currently unavailable. Please check back soon or visit interactup.in.',
     };
   }
   try {
@@ -61,7 +61,7 @@ async function fetchJson(path, options = {}) {
       connected: true,
       ok: false,
       data: null,
-      message: err?.message || 'Unable to reach the InteractUp server.',
+      message: err?.message || 'Unable to reach this service right now. Please try again later.',
     };
   }
 }

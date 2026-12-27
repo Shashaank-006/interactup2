@@ -65,9 +65,13 @@ export default function CertificateVerificationModal({ isOpen, onClose }) {
             <div style={{ display: 'flex', gap: 8, alignItems: 'flex-start' }}>
               <AlertCircle size={15} style={{ flexShrink: 0, marginTop: 1 }} />
               <div>
-                <strong>{outcome.ok ? 'Verified Record Found' : outcome.connected ? 'Verification Result' : 'Backend Not Connected'}</strong>
+                <strong>{outcome.ok ? 'Verified Record Found' : outcome.connected ? 'Verification Result' : 'Verification Currently Unavailable'}</strong>
                 <div style={{ marginTop: 4 }}>
-                  {outcome.ok ? JSON.stringify(outcome.data) : outcome.message}
+                  {outcome.ok
+                    ? JSON.stringify(outcome.data)
+                    : outcome.connected
+                    ? outcome.message
+                    : 'Online verification is temporarily unavailable. Please check back shortly or contact the InteractUp team via interactup.in.'}
                 </div>
               </div>
             </div>

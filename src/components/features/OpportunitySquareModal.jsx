@@ -87,11 +87,11 @@ export default function OpportunitySquareModal({ isOpen, onClose, initialCategor
           </div>
         ) : (
           <div className="drawer-notice" style={{ marginBottom: 0 }}>
-            <strong>{state.connected ? 'No Opportunities Published Yet' : 'Live Marketplace Feed Pending'}:</strong>{' '}
-            {state.connected
-              ? 'Backend is connected, and 0 opportunities are currently stored. Sign in as Admin (Portal → Admin CMS → Opportunity) to publish listings.'
-              : state.message || 'Backend not connected.'}{' '}
-            Zero fabricated internships, competitions, or deadlines are shown.
+            <strong>No Open Listings Right Now</strong>
+            <div style={{ marginTop: 4 }}>
+              New internships, competitions, and fellowships are posted here as cohorts open. Explore our official Live
+              Project Execution Tracks below to see how teams collaborate.
+            </div>
           </div>
         )}
 

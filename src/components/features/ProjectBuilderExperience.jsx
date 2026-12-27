@@ -188,8 +188,8 @@ export default function ProjectBuilderExperience({ onExit }) {
         </h2>
 
         <div className="drawer-notice" style={{ marginBottom: 0 }}>
-          <strong>Local Blueprint Draft:</strong> Milestones save in your browser so you can experience the 3D assembly
-          physics. Connect `VITE_API_BASE_URL` for shared team matching, roles, and deliverables.
+          <strong>Saved On This Device:</strong> Your milestones save privately in your browser. Check items off below
+          to watch the 3D timber pavilion assemble piece by piece.
         </div>
 
         <div className="feature-field">

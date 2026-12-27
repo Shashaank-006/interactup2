@@ -74,8 +74,8 @@ export default function GrowthPassportModal({ isOpen, onClose, onVisitLocation }
         </div>
 
         <div className="drawer-notice" style={{ marginBottom: 0 }}>
-          <strong>Local Draft Only:</strong> Stored privately in your browser until Member Auth & backend sync are
-          connected. Zero personal data leaves your device.
+          <strong>Saved On This Device:</strong> Your Growth Passport is stored privately in your browser so you can
+          revisit and update your roadmap anytime. No personal data leaves your device.
         </div>
 
         <form onSubmit={handleSave} style={{ display: 'grid', gap: 12 }}>

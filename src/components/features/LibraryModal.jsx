@@ -69,11 +69,11 @@ export default function LibraryModal({ isOpen, onClose }) {
           </div>
         ) : (
           <div className="drawer-notice" style={{ marginBottom: 0 }}>
-            <strong>{state.connected ? 'No Resources Published Yet' : 'Resource CMS Feed Pending'}:</strong>{' '}
-            {state.connected
-              ? 'Backend is connected, and 0 learning resources are stored yet. Publish via Portal → Admin CMS → Resource.'
-              : state.message}{' '}
-            Curated documents, videos, and case studies appear here as soon as published.
+            <strong>Resource Shelf Updating</strong>
+            <div style={{ marginTop: 4 }}>
+              Curated guides, recordings, and case studies appear here as new cohorts release materials. Explore the
+              Mind Nutrients weekly learning domains below in the meantime.
+            </div>
           </div>
         )}
 

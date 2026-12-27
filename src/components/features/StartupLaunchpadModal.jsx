@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, CheckSquare, Square, Send } from 'lucide-react';
 import { STARTUP_CHECKLIST_ITEMS } from '../../data/wave3Data';
+import externalLinks from '../../config/externalLinks.json';
 import { submitIdeaPitch } from '../../services/api/interactupClient';
 
 export default function StartupLaunchpadModal({ isOpen, onClose }) {
@@ -82,7 +83,18 @@ export default function StartupLaunchpadModal({ isOpen, onClose }) {
 
         {status && (
           <div className="drawer-notice" style={{ marginBottom: 0 }}>
-            <strong>{status.ok ? 'Submitted' : 'Backend Endpoint Pending'}:</strong> {status.message || 'Idea saved.'}
+            <strong>{status.ok ? 'Submitted' : 'Direct Submission Available'}:</strong>{' '}
+            {status.ok ? (
+              status.message || 'Idea saved.'
+            ) : (
+              <>
+                Keep working through the checklist above, or share your idea directly with the{' '}
+                <a href={externalLinks.whatsappStartupGroup} target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', fontWeight: 600 }}>
+                  InteractUp Start-Up Group
+                </a>
+                .
+              </>
+            )}
           </div>
         )}
       </div>

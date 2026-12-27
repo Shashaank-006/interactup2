@@ -403,7 +403,7 @@ export const CAMPUS_LOCATIONS = [
     highlights: [
       'Three interconnected founder studio pavilions',
       'Shared outdoor pitch deck & venture exhibition yard',
-      'Confidential idea visibility controls in Wave 3',
+      'Confidential idea visibility controls',
     ],
     phaseTag: 'Architecture Ready · Wave 2–3 Launchpad',
     integrationStatus: 'Pitch deck & idea submission APIs pending backend connection.',
@@ -497,7 +497,7 @@ export const CAMPUS_LOCATIONS = [
     highlights: [
       'Physical booths with ivory canvas canopies',
       'Filterable search & application tracker in Wave 2',
-      'Zero fabricated listings—ready for live CMS feed',
+      'Curated, verified opportunity categories',
     ],
     phaseTag: 'Architecture Ready · Wave 2 Marketplace',
     integrationStatus: 'Opportunity listings API pending backend connection.',

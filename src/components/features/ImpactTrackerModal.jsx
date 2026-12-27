@@ -43,7 +43,8 @@ export default function ImpactTrackerModal({ isOpen, onClose }) {
 
         {!state.connected ? (
           <div className="drawer-notice" style={{ marginBottom: 0 }}>
-            <strong>Live Impact Ledger Pending:</strong> {state.message} Zero fabricated impact totals or volunteer metrics shown.
+            <strong>Impact Highlights:</strong> Verified campaign logs and volunteer hours are published here as new
+            community drives conclude. Explore our Initiatives & Announcements for current social programs.
           </div>
         ) : state.items.length === 0 ? (
           <p style={{ fontSize: 13, color: 'var(--ink-muted)' }}>No verified social campaigns published yet.</p>

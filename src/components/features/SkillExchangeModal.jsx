@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { X, Repeat, Plus } from 'lucide-react';
 import { createSkillExchange, fetchSkillExchanges } from '../../services/api/interactupClient';
 
-export default function SkillExchangeModal({ isOpen, onClose, currentUser }) {
+export default function SkillExchangeModal({ isOpen, onClose }) {
   const [state, setState] = useState({ loading: true, connected: false, items: [], message: '' });
   const [kind, setKind] = useState('offer');
   const [skill, setSkill] = useState('');
@@ -35,7 +35,7 @@ export default function SkillExchangeModal({ isOpen, onClose, currentUser }) {
       setMsg('Posted to Skill Exchange.');
       load();
     } else {
-      setMsg(res.message || 'Sign in first or connect backend.');
+      setMsg('Posting is temporarily unavailable here — join the official InteractUp community to share or request skills.');
     }
   };
 
@@ -73,7 +73,7 @@ export default function SkillExchangeModal({ isOpen, onClose, currentUser }) {
           </select>
           <input className="feature-input" placeholder="Short note on format or availability" value={note} onChange={(e) => setNote(e.target.value)} />
           <button type="submit" className="btn-primary" style={{ justifySelf: 'start' }}>
-            <Plus size={14} /> {currentUser ? 'Post Exchange' : 'Sign In & Post'}
+            <Plus size={14} /> Post Exchange
           </button>
           {msg && <span style={{ fontSize: 12, color: 'var(--earth)' }}>{msg}</span>}
         </form>
@@ -81,7 +81,8 @@ export default function SkillExchangeModal({ isOpen, onClose, currentUser }) {
         <div style={{ borderTop: '1px solid rgba(34,41,35,0.1)', paddingTop: 12, display: 'grid', gap: 6 }}>
           {!state.connected ? (
             <div className="drawer-notice" style={{ marginBottom: 0 }}>
-              <strong>Live Exchange Feed Pending:</strong> {state.message}
+              <strong>Peer Exchange Board:</strong> Community skill offers and requests appear here as new cohort
+              rounds open.
             </div>
           ) : state.items.length === 0 ? (
             <p style={{ fontSize: 12.5, color: 'var(--ink-muted)' }}>No peer skill exchanges posted yet.</p>

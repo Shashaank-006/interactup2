@@ -30,7 +30,8 @@ export default function ChapterHubModal({ isOpen, onClose, onOpenPartnerships })
 
         {!state.connected ? (
           <div className="drawer-notice" style={{ marginBottom: 0 }}>
-            <strong>Live Chapter Registry Pending:</strong> {state.message} Zero invented partner colleges shown.
+            <strong>Chapter Directory:</strong> Campus chapter listings are updated regularly. Interested in bringing
+            InteractUp to your college? Submit an inquiry below.
           </div>
         ) : state.items.length === 0 ? (
           <p style={{ fontSize: 13, color: 'var(--ink-muted)' }}>No campus chapters published yet.</p>

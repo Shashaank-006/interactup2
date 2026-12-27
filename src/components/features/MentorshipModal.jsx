@@ -57,11 +57,14 @@ export default function MentorshipModal({ isOpen, onClose }) {
           </div>
         ) : (
           <div className="drawer-notice" style={{ marginBottom: 0 }}>
-            <strong>{state.connected ? 'No Opted-In Mentors Published Yet' : 'Mentor Directory Pending Backend'}:</strong>{' '}
-            {state.connected
-              ? 'Backend is connected, and 0 verified mentors are stored yet. Publish via Portal → Admin CMS → Mentor.'
-              : state.message}{' '}
-            Zero fictional profiles are presented as real mentors.
+            <strong>Mentor Directory Updating</strong>
+            <div style={{ marginTop: 4 }}>
+              Verified, opted-in mentor profiles are published ahead of each cohort. Visit{' '}
+              <a href="https://interactup.in/" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', fontWeight: 600 }}>
+                interactup.in
+              </a>{' '}
+              for active coaching and mentorship applications.
+            </div>
           </div>
         )}
       </div>

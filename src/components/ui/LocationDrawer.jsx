@@ -74,9 +74,7 @@ export default function LocationDrawer({
     <aside className="location-drawer" aria-label={location.name}>
       <div className="drawer-header">
         <div>
-          <div className="drawer-zone">
-            {location.zone} · {location.phaseTag}
-          </div>
+          <div className="drawer-zone">{location.zone}</div>
           <h2 className="drawer-title">{location.name}</h2>
         </div>
         <button type="button" className="drawer-close" onClick={onClose} aria-label="Close location details">
@@ -103,14 +101,10 @@ export default function LocationDrawer({
         ))}
       </ul>
 
-      {officialLink ? (
+      {officialLink && (
         <div className="drawer-notice" style={{ borderLeftColor: '#2c4c38', background: 'rgba(44,76,56,0.08)' }}>
           <strong>Official Link Verified:</strong> Connected directly to the live form/community on{' '}
           <code style={{ fontSize: 10.5 }}>interactup.in</code>.
-        </div>
-      ) : (
-        <div className="drawer-notice">
-          <strong>Integration status:</strong> {location.integrationStatus}
         </div>
       )}
 

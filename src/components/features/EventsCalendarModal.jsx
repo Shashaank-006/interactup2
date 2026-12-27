@@ -71,13 +71,12 @@ export default function EventsCalendarModal({ isOpen, onClose }) {
           </div>
         ) : (
           <div className="drawer-notice" style={{ marginBottom: 0 }}>
-            <strong>{state.connected ? 'No Events Published Yet' : 'Live Event Feed Pending'}:</strong>{' '}
-            {state.connected
-              ? category === 'All'
-                ? 'Backend is connected, and 0 events are currently stored. Sign in as Admin (Portal → Admin CMS → Event) to publish your first event.'
-                : `No events published under "${category}" yet.`
-              : state.message || 'Backend not connected.'}{' '}
-            Expired events and fabricated attendance counts are never displayed.
+            <strong>No Upcoming Events Listed</strong>
+            <div style={{ marginTop: 4 }}>
+              {category === 'All'
+                ? 'There are no scheduled events posted right now. Check Announcements or interactup.in for the latest sessions and city meetups.'
+                : `No upcoming events are currently listed under "${category}".`}
+            </div>
           </div>
         )}
       </div>
